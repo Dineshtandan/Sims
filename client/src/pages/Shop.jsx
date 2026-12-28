@@ -31,7 +31,7 @@ const Shop = () => {
     const visible = filter === 'All' ? products : products.filter(p => (p.category || 'General') === filter);
 
     const orderOnWhatsApp = (product) => {
-        const message = `Hi! I'd like to order the *${product.name}* ($${product.price}) from the Sims Makeup shop. Please let me know how to complete my order.`;
+        const message = `Hi! I'd like to order the *${product.name}* (रू${product.price}) from the Sims Makeup shop. Please let me know how to complete my order.`;
         const url = buildWhatsAppLink(product.whatsappNumber, message);
         window.open(url, '_blank', 'noopener,noreferrer');
     };
@@ -101,7 +101,7 @@ const Shop = () => {
                                         </span>
                                     )}
                                     <div className="absolute top-4 right-4 premium-gradient text-white font-black text-sm px-4 py-1.5 rounded-full shadow-lg">
-                                        ${product.price}
+                                        रू{product.price}
                                     </div>
                                 </div>
 

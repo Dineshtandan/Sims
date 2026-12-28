@@ -111,7 +111,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledS
                             {isProgramBooking && <option value="">{selectedProgram.title} (Year-Round Program)</option>}
                             {!lockService && <option value="">Select a service...</option>}
                             {services.map(s => (
-                                <option key={s._id} value={s._id}>{s.name} - ${s.price}</option>
+                                <option key={s._id} value={s._id}>{s.name} - रू{s.price}</option>
                             ))}
                         </select>
                         {errors.service && <p className="text-red-500 text-xs mt-1">{errors.service.message}</p>}

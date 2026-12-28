@@ -63,7 +63,7 @@ const Services = () => {
                             <div className="p-8 lg:w-1/2 flex flex-col justify-center bg-white/40">
                                 <div className="flex justify-between items-start mb-4">
                                     <h3 className="text-2xl font-serif font-bold text-gray-900 group-hover:text-rose-600 transition-colors uppercase tracking-tight">{service.name}</h3>
-                                    <div className="text-rose-600 font-bold text-xl">${service.price}</div>
+                                    <div className="text-rose-600 font-bold text-xl">रू{service.price}</div>
                                 </div>
                                 <p className="text-gray-500 mb-8 leading-relaxed font-light">{service.description}</p>
                                 <Link

@@ -4,7 +4,7 @@ import { toast } from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import BookingsTable from '../components/BookingsTable';
 import AvailabilityBlock from '../components/BlockForm';
-import { Plus, Trash, Calendar, Users, DollarSign, Clock, CalendarDays, BookOpen, Sparkles, LogOut, ChevronRight, Briefcase, ShoppingBag, Repeat, Tag } from 'lucide-react';
+import { Plus, Trash, Calendar, Users, Clock, CalendarDays, BookOpen, Sparkles, LogOut, ChevronRight, Briefcase, ShoppingBag, Repeat, Tag } from 'lucide-react';
 
 const AdminDashboard = () => {
     const [bookings, setBookings] = useState([]);
@@ -400,7 +400,7 @@ const AdminDashboard = () => {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Investment ($)</label>
+                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Investment (रू)</label>
                                         <input
                                             type="number"
                                             value={newClass.price}
@@ -442,7 +442,7 @@ const AdminDashboard = () => {
                                                 <div className="flex flex-wrap gap-4 text-[11px] font-bold uppercase tracking-widest text-gray-400 mt-2">
                                                     <span className="flex items-center gap-1.5"><Calendar size={12} className="text-rose-400" /> {new Date(session.date).toLocaleDateString()}</span>
                                                     <span className="flex items-center gap-1.5"><Clock size={12} className="text-rose-400" /> {new Date(session.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                                                    <span className="flex items-center gap-1.5 text-rose-600 font-black"><DollarSign size={12} /> {session.price}</span>
+                                                    <span className="flex items-center gap-1.5 text-rose-600 font-black">रू {session.price}</span>
                                                     <span className="flex items-center gap-1.5"><Users size={12} className="text-rose-400" /> {session.enrolled} / {session.capacity}</span>
                                                 </div>
                                             </div>
@@ -487,7 +487,7 @@ const AdminDashboard = () => {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Price ($)</label>
+                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Price (रू)</label>
                                         <input
                                             type="number"
                                             value={newProgram.price}
@@ -547,7 +547,7 @@ const AdminDashboard = () => {
                                             <div>
                                                 <h4 className="font-serif font-bold text-gray-900 text-lg">{program.title}</h4>
                                                 <div className="flex flex-wrap gap-4 text-[11px] font-bold uppercase tracking-widest text-gray-400 mt-2">
-                                                    <span className="flex items-center gap-1.5 text-emerald-600 font-black"><DollarSign size={12} /> {program.price}</span>
+                                                    <span className="flex items-center gap-1.5 text-emerald-600 font-black">रू {program.price}</span>
                                                     <span className="flex items-center gap-1.5"><Clock size={12} className="text-emerald-400" /> ~{Math.round((program.duration || 180) / 60)}h session</span>
                                                     <span className="flex items-center gap-1.5"><Repeat size={12} className="text-emerald-400" /> All Year</span>
                                                 </div>
@@ -704,7 +704,7 @@ const AdminDashboard = () => {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Boutique Price ($)</label>
+                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Boutique Price (रू)</label>
                                         <input
                                             type="number"
                                             value={newService.price}
@@ -750,7 +750,7 @@ const AdminDashboard = () => {
                                         <div className="relative h-48 rounded-[2rem] overflow-hidden mb-6">
                                             <img src={service.image} alt={service.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
                                             <div className="absolute top-4 right-4 h-10 px-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white font-black text-sm">
-                                                ${service.price}
+                                                रू{service.price}
                                             </div>
                                         </div>
                                         <div className="px-4 pb-4">
@@ -793,7 +793,7 @@ const AdminDashboard = () => {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Price ($)</label>
+                                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 ml-1">Price (रू)</label>
                                         <input
                                             type="number"
                                             value={newProduct.price}
@@ -849,7 +849,7 @@ const AdminDashboard = () => {
                                             <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                                                 onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                             <div className="absolute top-4 right-4 h-10 px-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white font-black text-sm">
-                                                ${product.price}
+                                                रू{product.price}
                                             </div>
                                         </div>
                                         <div className="px-4 pb-4 flex flex-col flex-grow">

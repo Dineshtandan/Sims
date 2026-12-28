@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Check, Star, HelpCircle, BookOpen, Calendar, Clock, DollarSign, Users, Sparkles, ArrowRight, Tag, Repeat, Percent } from 'lucide-react';
+import { Check, Star, HelpCircle, BookOpen, Calendar, Clock, Users, Sparkles, Tag, Repeat, Percent } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../api/api';
 
@@ -56,7 +56,7 @@ const Training = () => {
     const courses = [
         {
             title: "1-on-1 Self Mastery",
-            price: "$150",
+            price: "150",
             duration: "3 Hours",
             description: "Learn how to master your own face. Perfect for beginners wanting to elevate their daily look.",
             features: [
@@ -70,7 +70,7 @@ const Training = () => {
         },
         {
             title: "Aspiring MUA Intensive",
-            price: "$450",
+            price: "450",
             duration: "1 Day (6 Hours)",
             description: "Kickstart your career with professional techniques. Covers sanitation, kit building, and client interaction.",
             features: [
@@ -84,7 +84,7 @@ const Training = () => {
         },
         {
             title: "Pro Skill Refresher",
-            price: "$250",
+            price: "250",
             duration: "4 Hours",
             description: "For existing artists looking to update their skills or learn a specific trending technique.",
             features: [
@@ -190,7 +190,7 @@ const Training = () => {
                                             <h3 className="text-2xl font-serif font-bold text-gray-900 group-hover:text-rose-600 transition-colors uppercase tracking-tight">{session.title}</h3>
                                             <div className="text-right">
                                                 <div className="premium-gradient text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg inline-block">
-                                                    ${display}
+                                                रू{display}
                                                 </div>
                                                 {offer && (
                                                     <div className="text-emerald-600 text-[11px] font-bold uppercase tracking-wider mt-1.5">
@@ -308,7 +308,7 @@ const Training = () => {
                                                 <Repeat size={12} className="inline mr-1.5" /> Available All Year
                                             </span>
                                             <div className="absolute top-4 right-4 premium-gradient text-white font-black px-4 py-1.5 rounded-full shadow-lg">
-                                                ${display}
+                                                रू{display}
                                             </div>
                                         </div>
                                         <div className="p-8 flex-grow flex flex-col">
@@ -358,7 +358,7 @@ const Training = () => {
                                         className="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700"
                                     />
                                     <div className="absolute top-4 right-4 premium-gradient text-white text-sm font-bold px-4 py-1 rounded-full shadow-lg">
-                                        {course.price}
+                                        रू{course.price}
                                     </div>
                                 </div>
                                 <div className="p-8 flex-grow flex flex-col">

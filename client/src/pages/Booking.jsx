@@ -177,7 +177,7 @@ const Booking = () => {
                                 </div>
                                 <div className="flex-1">
                                     <p className="font-bold text-gray-900">{selectedProgram.title} — choose your own date below.</p>
-                                    <p className="text-xs text-emerald-700 font-medium">Year-round program · ${selectedProgram.price} · we'll confirm your slot after a quick review.</p>
+                                    <p className="text-xs text-emerald-700 font-medium">Year-round program · रू{selectedProgram.price} · we'll confirm your slot after a quick review.</p>
                                 </div>
                                 <button
                                     onClick={() => { setSelectedProgram(null); setProgramBanner(null); }}
@@ -260,7 +260,7 @@ const Booking = () => {
                                         <div className="flex justify-between items-start mb-6">
                                             <h3 className="text-2xl font-bold text-gray-900 group-hover:text-rose-600 transition-colors">{session.title}</h3>
                                             <div className="premium-gradient text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">
-                                                ${session.price}
+                                                रू{session.price}
                                             </div>
                                         </div>
 
