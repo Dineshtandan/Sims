@@ -1,10 +1,9 @@
 import { MessageCircle } from 'lucide-react';
+import { WHATSAPP_NUMBER, buildWhatsAppLink } from '../config/whatsapp';
 
 const WhatsAppButton = () => {
-    // Replace with actual number
-    const phoneNumber = "1234567890";
     const message = "Hi, I'm interested in your makeup services!";
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const url = buildWhatsAppLink(WHATSAPP_NUMBER, message);
 
     return (
         <a

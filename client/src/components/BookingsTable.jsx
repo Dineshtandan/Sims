@@ -25,6 +25,19 @@ const BookingsTable = ({ bookings = [], onUpdate }) => {
         }
     };
 
+    const labelFor = (booking) => {
+        if (booking.type === 'class' && booking.classSession) return `${booking.classSession.title} (Class Seat)`;
+        if (booking.type === 'program' && booking.program) return `${booking.program.title} (Year-Round)`;
+        if (booking.service?.name) return booking.service.name;
+        return 'Custom / Appointment';
+    };
+
+    const typeBadge = (booking) => {
+        if (booking.type === 'class') return { label: 'Class', cls: 'bg-rose-100 text-rose-700' };
+        if (booking.type === 'program') return { label: 'Program', cls: 'bg-emerald-100 text-emerald-700' };
+        return { label: 'Appointment', cls: 'bg-slate-100 text-slate-700' };
+    };
+
     if (bookings.length === 0) {
         return (
             <div className="text-center py-20 bg-rose-50/30 rounded-[2rem] border-2 border-dashed border-rose-100">
@@ -82,8 +95,11 @@ const BookingsTable = ({ bookings = [], onUpdate }) => {
                                     </div>
                                 </td>
                                 <td className="px-8 py-6 whitespace-nowrap">
-                                    <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
-                                        {booking.service?.name || (typeof booking.service === 'string' ? booking.service : 'Custom Service')}
+                                    <div className="flex items-center gap-2">
+                                        <div className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${typeBadge(booking).cls}`}>
+                                            {typeBadge(booking).label}
+                                        </div>
+                                        <span className="text-sm font-bold text-gray-900">{labelFor(booking)}</span>
                                     </div>
                                 </td>
                                 <td className="px-8 py-6 whitespace-nowrap">

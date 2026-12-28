@@ -1,3 +1,8 @@
+/**
+ * API Test Runner
+ * Usage: node server/scripts/test-api.js
+ * Make sure the server is running (npm run dev) before executing.
+ */
 const axios = require('axios');
 
 const API_URL = 'http://localhost:5000/api';

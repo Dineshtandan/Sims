@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Check, Star, HelpCircle, BookOpen, Calendar, Clock, DollarSign, Users, Sparkles, ArrowRight } from 'lucide-react';
+import { Check, Star, HelpCircle, BookOpen, Calendar, Clock, DollarSign, Users, Sparkles, ArrowRight, Tag, Repeat, Percent } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../api/api';
 
 const Training = () => {
     const [upcomingClasses, setUpcomingClasses] = useState([]);
+    const [programs, setPrograms] = useState([]);
+    const [offers, setOffers] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -19,8 +21,37 @@ const Training = () => {
             }
         };
 
+        // Year-round open-enrollment programs + live special offers
+        const fetchProgramsAndOffers = async () => {
+            try {
+                const [progRes, offerRes] = await Promise.all([
+                    api.get('/training-programs'),
+                    api.get('/training-offers/active')
+                ]);
+                setPrograms(progRes.data);
+                setOffers(offerRes.data);
+            } catch (err) {
+                console.error("Error fetching programs/offers:", err);
+            }
+        };
+
         fetchClasses();
+        fetchProgramsAndOffers();
     }, []);
+
+    // Find the live offer for a course/program (most specific match wins:
+    // a program-specific offer beats a "all training" offer).
+    const findOffer = (title) => {
+        const specific = offers.find(o => o.appliesTo === title);
+        if (specific) return specific;
+        return offers.find(o => !o.appliesTo) || null;
+    };
+
+    const applyOffer = (price, offer) => {
+        if (!offer) return { display: price, offer: null };
+        const discounted = Math.round(price * (1 - offer.discountPercent / 100));
+        return { display: discounted, offer };
+    };
 
     const courses = [
         {
@@ -123,7 +154,7 @@ const Training = () => {
                         <div className="lg:w-1/2 relative animate-fade-in" style={{ animationDelay: '0.2s' }}>
                             <div className="absolute -inset-4 premium-gradient rounded-[2.5rem] opacity-20 blur-2xl"></div>
                             <img
-                                src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                                src="../public/Training.jpg"
                                 alt="Makeup Training"
                                 className="relative rounded-[2rem] shadow-2xl z-10"
                             />
@@ -149,14 +180,23 @@ const Training = () => {
                         </div>
                     ) : upcomingClasses.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                            {upcomingClasses.map((session, index) => (
+                            {upcomingClasses.map((session, index) => {
+                                const { display, offer } = applyOffer(session.price, findOffer(session.title));
+                                return (
                                 <div key={session._id} className="glass-card group border-none hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3" style={{ animationDelay: `${index * 0.1}s` }}>
                                     <div className="h-3 premium-gradient"></div>
                                     <div className="p-10">
                                         <div className="flex justify-between items-start mb-6">
                                             <h3 className="text-2xl font-serif font-bold text-gray-900 group-hover:text-rose-600 transition-colors uppercase tracking-tight">{session.title}</h3>
-                                            <div className="premium-gradient text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">
-                                                ${session.price}
+                                            <div className="text-right">
+                                                <div className="premium-gradient text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg inline-block">
+                                                    ${display}
+                                                </div>
+                                                {offer && (
+                                                    <div className="text-emerald-600 text-[11px] font-bold uppercase tracking-wider mt-1.5">
+                                                        <Tag size={11} className="inline mr-1" />{offer.discountPercent}% off · {offer.title}
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
 
@@ -189,7 +229,8 @@ const Training = () => {
                                         </Link>
                                     </div>
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     ) : (
                         <div className="py-24 glass-card text-center border-dashed border-2 border-gray-200">
@@ -200,6 +241,104 @@ const Training = () => {
                     )}
                 </div>
             </section>
+
+            {/* Special Offers Banner (live only) */}
+            {offers.length > 0 && (
+                <section className="relative py-12 overflow-hidden">
+                    <div className="max-w-7xl mx-auto px-6 lg:px-12">
+                        <div className="glass-card border-none bg-emerald-50/60 border-emerald-100 p-8 lg:p-10 flex flex-col md:flex-row items-center gap-8 justify-between animate-fade-in">
+                            <div className="flex items-center gap-5">
+                                <div className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shrink-0">
+                                    <Percent size={26} />
+                                </div>
+                                <div>
+                                    <h3 className="text-2xl font-serif font-bold text-gray-900">Special Offers Live Now</h3>
+                                    <p className="text-emerald-700 font-medium">
+                                        {offers.map(o =>
+                                            o.appliesTo ? `${o.discountPercent}% off ${o.appliesTo}` : `${o.discountPercent}% off all training`
+                                        ).join('  ·  ')}
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="flex flex-wrap gap-3">
+                                {offers.map(o => (
+                                    <div key={o._id} className="bg-white border border-emerald-100 rounded-2xl px-5 py-3 shadow-sm">
+                                        <div className="text-emerald-600 font-black text-lg">{o.discountPercent}% OFF</div>
+                                        <div className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mt-1">{o.title}</div>
+                                        <div className="text-[11px] text-gray-400 mt-0.5">
+                                            Until {new Date(o.endDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Year-Round Programs - Open Enrollment */}
+            {programs.length > 0 && (
+                <section id="programs" className="py-24 bg-white relative">
+                    <div className="max-w-7xl mx-auto px-6 lg:px-12 animate-fade-in">
+                        <div className="text-center mb-16">
+                            <span className="inline-flex items-center px-4 py-1.5 mb-4 text-xs font-bold tracking-widest text-emerald-700 uppercase bg-emerald-50 rounded-full border border-emerald-100">
+                                <Repeat size={14} className="mr-2" />
+                                Open Enrollment
+                            </span>
+                            <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">Year-Round Programs</h2>
+                            <div className="w-24 h-1.5 premium-gradient mx-auto mb-8 rounded-full"></div>
+                            <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                                These programs are available all year round. Pick your own date on the booking calendar below — every spot is confirmed by our team after a quick review.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            {programs.map((program, index) => {
+                                const { display, offer } = applyOffer(program.price, findOffer(program.title));
+                                return (
+                                    <div key={program._id} className="glass-card group border-none hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col" style={{ animationDelay: `${index * 0.1}s` }}>
+                                        <div className="relative h-56 overflow-hidden rounded-t-3xl">
+                                            <img
+                                                src={program.image}
+                                                alt={program.title}
+                                                className="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700"
+                                                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                                            />
+                                            <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-emerald-700 text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow">
+                                                <Repeat size={12} className="inline mr-1.5" /> Available All Year
+                                            </span>
+                                            <div className="absolute top-4 right-4 premium-gradient text-white font-black px-4 py-1.5 rounded-full shadow-lg">
+                                                ${display}
+                                            </div>
+                                        </div>
+                                        <div className="p-8 flex-grow flex flex-col">
+                                            <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3 group-hover:text-rose-600 transition-colors">{program.title}</h3>
+                                            {offer && (
+                                                <div className="inline-flex items-center text-emerald-600 text-xs font-bold mb-4">
+                                                    <Tag size={13} className="mr-1.5" /> {offer.discountPercent}% off · {offer.title}
+                                                </div>
+                                            )}
+                                            {program.description && (
+                                                <p className="text-gray-500 mb-8 leading-relaxed font-light flex-grow">{program.description}</p>
+                                            )}
+                                            <div className="flex items-center gap-2 text-gray-400 text-xs font-bold uppercase tracking-widest mb-6">
+                                                <Clock size={14} className="text-rose-500" />
+                                                ~{Math.round((program.duration || 180) / 60)} hour session · choose your own date
+                                            </div>
+                                            <Link
+                                                to={`/booking?type=program&id=${program._id}`}
+                                                className="block w-full premium-gradient text-white text-center font-bold py-4 rounded-2xl hover:shadow-xl hover:shadow-rose-100 transition-all active:scale-95"
+                                            >
+                                                Book Anytime
+                                            </Link>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Courses Section - Static Info */}
             <section id="courses" className="py-24 bg-white relative">

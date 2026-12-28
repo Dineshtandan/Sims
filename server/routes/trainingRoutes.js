@@ -1,13 +1,22 @@
+/**
+ * Training Session Routes (Masterclasses)
+ * ---------------------------------------
+ * Routes for:
+ * - GET  /api/training-sessions → Get all classes (public)
+ * - POST /api/training-sessions → Schedule a new class (admin only)
+ * - DELETE /api/training-sessions/:id → Cancel a class (admin only)
+ */
+
 const express = require('express');
 const router = express.Router();
 const TrainingSession = require('../models/TrainingSession');
 const { protect } = require('../middleware/authMiddleware');
 
-// @desc    Get all training sessions
-// @route   GET /api/training-sessions
-// @access  Public
+// GET /api/training-sessions
+// Public endpoint - shows all upcoming masterclasses
 router.get('/', async (req, res) => {
     try {
+        // Sort by date (earliest first)
         const sessions = await TrainingSession.find({}).sort({ date: 1 });
         res.json(sessions);
     } catch (error) {
@@ -15,9 +24,8 @@ router.get('/', async (req, res) => {
     }
 });
 
-// @desc    Create a training session
-// @route   POST /api/training-sessions
-// @access  Private
+// POST /api/training-sessions
+// Admin endpoint - schedule a new academy class
 router.post('/', protect, async (req, res) => {
     const { title, date, price, duration, capacity } = req.body;
 
@@ -31,18 +39,17 @@ router.post('/', protect, async (req, res) => {
     }
 });
 
-// @desc    Delete a training session
-// @route   DELETE /api/training-sessions/:id
-// @access  Private
+// DELETE /api/training-sessions/:id
+// Admin endpoint - cancel a scheduled class
 router.delete('/:id', protect, async (req, res) => {
     try {
         const session = await TrainingSession.findById(req.params.id);
-        if (session) {
-            await session.deleteOne();
-            res.json({ message: 'Session removed' });
-        } else {
-            res.status(404).json({ message: 'Session not found' });
+        if (!session) {
+            return res.status(404).json({ message: 'Session not found' });
         }
+
+        await session.deleteOne();
+        res.json({ message: 'Session removed' });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

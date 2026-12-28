@@ -74,13 +74,13 @@ const Contact = () => {
                     <div className="space-y-10">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
                             {[
-                                { icon: Mail, title: "Email Us", val: "contact@simsmakeup.com", color: "rose" },
-                                { icon: Phone, title: "Call Us", val: "+977 98XXXXXXX", color: "amber" },
-                                { icon: MapPin, title: "Studio", val: "Butwal, Nepal", color: "rose" },
-                                { icon: Clock, title: "Hours", val: "Mon-Sat: 10AM - 7PM", color: "amber" }
+                                { icon: Mail, title: "Email Us", val: "contact@simsmakeup.com", bg: "bg-rose-50", text: "text-rose-600", hover: "group-hover:bg-rose-600" },
+                                { icon: Phone, title: "Call Us", val: "+977 98XXXXXXX", bg: "bg-amber-50", text: "text-amber-600", hover: "group-hover:bg-amber-600" },
+                                { icon: MapPin, title: "Studio", val: "Butwal, Nepal", bg: "bg-rose-50", text: "text-rose-600", hover: "group-hover:bg-rose-600" },
+                                { icon: Clock, title: "Hours", val: "Mon-Sat: 10AM - 7PM", bg: "bg-amber-50", text: "text-amber-600", hover: "group-hover:bg-amber-600" }
                             ].map((info, idx) => (
                                 <div key={idx} className="glass-card p-6 border-none flex items-center gap-6 group hover:bg-white transition-all duration-300">
-                                    <div className={`w-14 h-14 rounded-2xl bg-${info.color}-50 flex items-center justify-center text-${info.color}-600 group-hover:bg-${info.color}-600 group-hover:text-white transition-all duration-500`}>
+                                    <div className={`w-14 h-14 rounded-2xl ${info.bg} flex items-center justify-center ${info.text} ${info.hover} group-hover:text-white transition-all duration-500`}>
                                         <info.icon size={24} />
                                     </div>
                                     <div>
@@ -91,18 +91,6 @@ const Contact = () => {
                             ))}
                         </div>
 
-                        <div className="glass-card h-80 rounded-[2rem] overflow-hidden border-none relative group shadow-xl">
-                            <div className="absolute inset-0 bg-gray-200">
-                                {/* Simulating a map look */}
-                                <div className="absolute inset-0 opacity-20 bg-[url('https://www.google.com/maps/vt/pb=!1m4!1m3!1i12!2i2391!3i1612!2m3!1e0!2sm!3i606240228!3m8!2sen!3sus!5e1105!12m4!1e68!2m2!1sset!2sRoadmap!4e0!5m1!5f2')] bg-cover"></div>
-                            </div>
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/5 group-hover:bg-transparent transition-colors">
-                                <div className="glass-card py-4 px-8 border-none flex items-center gap-3 shadow-2xl scale-100 group-hover:scale-110 transition-transform">
-                                    <MapPin size={20} className="text-rose-600" />
-                                    <span className="font-bold text-gray-900">Visit Our Studio</span>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

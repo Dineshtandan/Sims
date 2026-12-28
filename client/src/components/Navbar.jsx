@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Instagram, Menu, X, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const Navbar = () => {
@@ -19,6 +19,7 @@ const Navbar = () => {
         { name: 'Home', path: '/' },
         { name: 'Services', path: '/services' },
         { name: 'Training', path: '/training' },
+        { name: 'Shop', path: '/shop' },
         { name: 'Gallery', path: '/gallery' },
         { name: 'About', path: '/about' },
         { name: 'Contact', path: '/contact' },

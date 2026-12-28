@@ -1,11 +1,19 @@
+/**
+ * Service Routes (Makeup Services)
+ * --------------------------------
+ * Routes for:
+ * - GET  /api/services      → Get all services (public)
+ * - POST /api/services      → Add new service (admin only)
+ * - DELETE /api/services/:id → Delete a service (admin only)
+ */
+
 const express = require('express');
 const router = express.Router();
 const Service = require('../models/Service');
 const { protect } = require('../middleware/authMiddleware');
 
-// @desc    Get all services
-// @route   GET /api/services
-// @access  Public
+// GET /api/services
+// Public endpoint - shows all available services to visitors
 router.get('/', async (req, res) => {
     try {
         const services = await Service.find({});
@@ -15,9 +23,8 @@ router.get('/', async (req, res) => {
     }
 });
 
-// @desc    Add a new service
-// @route   POST /api/services
-// @access  Private
+// POST /api/services
+// Admin endpoint - add a new makeup service
 router.post('/', protect, async (req, res) => {
     const { name, price, description, image } = req.body;
 
@@ -31,18 +38,17 @@ router.post('/', protect, async (req, res) => {
     }
 });
 
-// @desc    Delete a service
-// @route   DELETE /api/services/:id
-// @access  Private
+// DELETE /api/services/:id
+// Admin endpoint - remove a service
 router.delete('/:id', protect, async (req, res) => {
     try {
         const service = await Service.findById(req.params.id);
-        if (service) {
-            await service.deleteOne();
-            res.json({ message: 'Service removed' });
-        } else {
-            res.status(404).json({ message: 'Service not found' });
+        if (!service) {
+            return res.status(404).json({ message: 'Service not found' });
         }
+
+        await service.deleteOne();
+        res.json({ message: 'Service removed' });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

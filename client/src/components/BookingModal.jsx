@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { useUser } from '../context/UserContext';
 import { useEffect, useState } from 'react';
 
-const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledService = '', lockService = false }) => {
+const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledService = '', lockService = false, selectedClass = null, selectedProgram = null }) => {
     const { user } = useUser();
     const [services, setServices] = useState([]);
     const { register, handleSubmit, reset, setValue, formState: { errors, isSubmitting } } = useForm({
@@ -38,6 +38,9 @@ const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledS
         }
     }, [user, setValue]);
 
+    const isClassBooking = !!selectedClass;
+    const isProgramBooking = !!selectedProgram;
+
     const onSubmit = async (data) => {
         try {
             const bookingDate = selectedDate.startStr || selectedDate.start || selectedDate.date || selectedDate;
@@ -45,9 +48,15 @@ const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledS
                 name: data.name,
                 email: data.email,
                 phone: data.phone,
-                service: data.service,
-                date: new Date(bookingDate).toISOString(),
-                notes: data.notes
+                notes: data.notes,
+                // A class booking locks the slot to the session; a program
+                // booking uses the student's chosen date; otherwise it's a
+                // plain service appointment
+                type: isClassBooking ? 'class' : isProgramBooking ? 'program' : 'appointment',
+                service: isClassBooking || isProgramBooking ? undefined : data.service,
+                classSession: isClassBooking ? selectedClass._id : undefined,
+                program: isProgramBooking ? selectedProgram._id : undefined,
+                date: new Date(bookingDate).toISOString()
             });
             toast.success('Booking Request Sent! We will confirm shortly.');
             reset();
@@ -78,19 +87,29 @@ const BookingModal = ({ isOpen, onClose, selectedDate, refetchEvents, prefilledS
                 </button>
 
                 <div className="bg-rose-600 px-6 py-4">
-                    <h2 className="text-xl font-bold text-white">Request Booking</h2>
-                    <p className="text-rose-100 text-sm mt-1">{formattedDate}</p>
+                    <h2 className="text-xl font-bold text-white">
+                        {isClassBooking ? 'Reserve Your Class Seat' : isProgramBooking ? 'Book Your Session' : 'Request Booking'}
+                    </h2>
+                    <p className="text-rose-100 text-sm mt-1">
+                        {isProgramBooking ? `${selectedProgram.title} · choose your date` :
+                            isClassBooking ? `${selectedClass.title} · ${new Date(selectedClass.date).toLocaleDateString()}` :
+                            formattedDate}
+                    </p>
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700">Service</label>
+                        <label className="block text-sm font-medium text-gray-700">
+                            {isClassBooking || isProgramBooking ? 'Booking' : 'Service'}
+                        </label>
                         <select
-                            {...register('service', { required: 'Service is required' })}
+                            {...register('service', { required: !(isClassBooking || isProgramBooking) })}
                             disabled={lockService}
                             className={`mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-rose-500 focus:ring-rose-500 border p-2 ${lockService ? 'bg-gray-100' : ''}`}
                         >
-                            <option value="">Select a service...</option>
+                            {isClassBooking && <option value="">{selectedClass.title} (Masterclass Seat)</option>}
+                            {isProgramBooking && <option value="">{selectedProgram.title} (Year-Round Program)</option>}
+                            {!lockService && <option value="">Select a service...</option>}
                             {services.map(s => (
                                 <option key={s._id} value={s._id}>{s.name} - ${s.price}</option>
                             ))}

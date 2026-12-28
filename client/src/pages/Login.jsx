@@ -105,13 +105,6 @@ const Login = () => {
                         </button>
                     </form>
 
-                    <div className="mt-12 pt-8 border-t border-gray-100/50 text-center">
-                        <p className="text-xs font-bold text-gray-300 uppercase tracking-[0.2em] mb-4">Credentials Reminder</p>
-                        <div className="inline-flex items-center gap-4 bg-rose-50/50 px-6 py-3 rounded-full border border-rose-100">
-                            <span className="text-xs font-bold text-rose-600">Sarah's Access:</span>
-                            <span className="text-xs font-medium text-gray-500">sima@website.com / Sima</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

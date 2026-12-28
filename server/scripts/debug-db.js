@@ -2,10 +2,12 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const path = require('path');
 
-dotenv.config({ path: path.join(__dirname, '.env') });
+// Resolve .env relative to project root (one level up from scripts/)
+const rootDir = path.resolve(__dirname, '..');
+dotenv.config({ path: path.join(rootDir, '.env') });
 
-const Service = require('./models/Service');
-const TrainingSession = require('./models/TrainingSession');
+const Service = require('../models/Service');
+const TrainingSession = require('../models/TrainingSession');
 
 async function debugDB() {
     try {
@@ -21,8 +23,8 @@ async function debugDB() {
         sessions.forEach(s => console.log(`- ${s.title} ($${s.price}, date: ${s.date})`));
 
         // Simulate availability endpoint logic
-        const bookings = await (require('./models/Booking')).find({ status: { $ne: 'cancelled' } }).populate('service');
-        const AvailabilityBlock = require('./models/AvailabilityBlock');
+        const bookings = await (require('../models/Booking')).find({ status: { $ne: 'cancelled' } }).populate('service');
+        const AvailabilityBlock = require('../models/AvailabilityBlock');
         const blocks = await AvailabilityBlock.find({});
 
         console.log(`\nAvailability Check:`);

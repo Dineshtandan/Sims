@@ -15,7 +15,7 @@ const About = () => {
                             <div className="absolute -inset-4 premium-gradient rounded-[2.5rem] opacity-20 blur-2xl"></div>
                             <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl">
                                 <img
-                                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                                    src="./public/Sima.jpg"
                                     alt="Sarah - Lead Artist"
                                     className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
@@ -31,7 +31,7 @@ const About = () => {
                                         <Award size={24} />
                                     </div>
                                     <div>
-                                        <div className="text-2xl font-bold text-gray-900">7+ Years</div>
+                                        <div className="text-2xl font-bold text-gray-900">X+ Years</div>
                                         <div className="text-xs font-bold uppercase tracking-widest text-gray-400">Professional Exp.</div>
                                     </div>
                                 </div>
@@ -43,7 +43,7 @@ const About = () => {
                                 The Artist Behind the Vision
                             </span>
                             <h1 className="text-5xl md:text-6xl font-serif font-bold text-gray-900 mb-8 leading-tight">
-                                Meet Sarah <span className="text-rose-600 italic">Sims</span>
+                                Meet Sima Saru Magar <span className="text-rose-600 italic">(Sims)</span>
                             </h1>
                             <div className="space-y-6 text-gray-500 text-lg leading-relaxed font-light">
                                 <p>

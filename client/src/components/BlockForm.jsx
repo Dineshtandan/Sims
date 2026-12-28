@@ -1,20 +1,48 @@
 import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
 import api from '../api/api';
 import toast from 'react-hot-toast';
-import { CalendarClock, ShieldAlert, Sparkles, Clock } from 'lucide-react';
+import { CalendarClock, ShieldAlert, Sparkles, Clock, Info, Trash2 } from 'lucide-react';
 
-const BlockForm = ({ token, onBlockAdded }) => {
+const BlockForm = ({ onBlockAdded }) => {
     const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm();
+    const [blocks, setBlocks] = useState([]);
+
+    const fetchBlocks = async () => {
+        try {
+            const res = await api.get('/availability/blocks');
+            setBlocks(res.data);
+        } catch (error) {
+            console.error('Failed to load time blocks', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchBlocks();
+    }, []);
 
     const onSubmit = async (data) => {
         try {
             await api.post('/availability/block', data);
             toast.success('Time block secured');
             reset();
+            fetchBlocks();
             onBlockAdded?.();
         } catch (error) {
-            toast.error('Failed to reserve time');
+            toast.error(error.response?.data?.message || 'Failed to reserve time');
             console.error(error);
+        }
+    };
+
+    const removeBlock = async (id) => {
+        if (!window.confirm('Remove this time block? Its slots will become bookable again.')) return;
+        try {
+            await api.delete(`/availability/blocks/${id}`);
+            toast.success('Time block removed');
+            fetchBlocks();
+            onBlockAdded?.();
+        } catch (error) {
+            toast.error('Failed to remove block');
         }
     };
 
@@ -83,6 +111,38 @@ const BlockForm = ({ token, onBlockAdded }) => {
                     )}
                 </button>
             </form>
+
+            {/* Existing Time Blocks */}
+            <div className="mt-10">
+                <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Scheduled Blocks</h4>
+                {blocks.length > 0 ? (
+                    <div className="space-y-3">
+                        {blocks.map((block) => (
+                            <div key={block._id} className="flex items-center justify-between bg-slate-50 border border-gray-100 rounded-2xl px-5 py-4 group hover:border-rose-100 transition-all">
+                                <div>
+                                    <div className="text-sm font-bold text-gray-900">{block.reason || 'Unavailable'}</div>
+                                    <div className="text-xs text-gray-400 mt-1">
+                                        {new Date(block.start).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                                        {' → '}
+                                        {new Date(block.end).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => removeBlock(block._id)}
+                                    className="w-10 h-10 rounded-xl bg-white text-gray-300 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition-all shrink-0"
+                                    title="Remove block"
+                                >
+                                    <Trash2 size={16} />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <p className="text-sm text-gray-400 bg-slate-50 border border-dashed border-gray-200 rounded-2xl px-5 py-6 text-center">
+                        No time blocks scheduled yet.
+                    </p>
+                )}
+            </div>
 
             <div className="mt-8 pt-8 border-t border-gray-100 flex items-start gap-4 text-gray-400">
                 <Info size={16} className="mt-0.5" />

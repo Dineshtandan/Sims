@@ -7,7 +7,7 @@ import listPlugin from '@fullcalendar/list';
 import BookingModal from '../components/BookingModal';
 import api from '../api/api';
 import toast from 'react-hot-toast';
-import { Calendar as CalendarIcon, Users, Clock, Info } from 'lucide-react';
+import { Calendar as CalendarIcon, Users, Clock, Info, Repeat, X } from 'lucide-react';
 
 const Booking = () => {
     const [activeTab, setActiveTab] = useState('appointments'); // 'appointments' or 'classes'
@@ -15,10 +15,13 @@ const Booking = () => {
     const [selectedSlot, setSelectedSlot] = useState(null);
     const [events, setEvents] = useState([]);
     const [classes, setClasses] = useState([]);
+    const [programs, setPrograms] = useState([]);
     const [view, setView] = useState('timeGridWeek');
 
-    // For booking a specific class or service
+    // For booking a specific class, service, or year-round program
     const [selectedClass, setSelectedClass] = useState(null);
+    const [selectedProgram, setSelectedProgram] = useState(null);
+    const [programBanner, setProgramBanner] = useState(null);
     const [prefilledServiceName, setPrefilledServiceName] = useState('');
 
     const calendarRef = useRef(null);
@@ -66,22 +69,34 @@ const Booking = () => {
 
     const fetchClasses = useCallback(async () => {
         try {
-            const res = await api.get('/training-sessions');
-            setClasses(res.data);
+            const [classRes, programRes] = await Promise.all([
+                api.get('/training-sessions'),
+                api.get('/training-programs')
+            ]);
+            setClasses(classRes.data);
+            setPrograms(programRes.data);
 
-            // Handle query params for specific classes
+            // Handle query params for specific classes or year-round programs
             const params = new URLSearchParams(window.location.search);
             const type = params.get('type');
-            const classId = params.get('id');
+            const id = params.get('id');
 
             if (type === 'class' || type === 'training') {
                 setActiveTab('classes');
             }
 
-            if (classId && res.data.length > 0) {
-                const found = res.data.find(c => c._id === classId);
+            if (type === 'class' && id && classRes.data.length > 0) {
+                const found = classRes.data.find(c => c._id === id);
+                if (found) handleBookClass(found);
+            }
+
+            // Year-round program: student picks their own date on the calendar
+            if (type === 'program' && id && programRes.data.length > 0) {
+                const found = programRes.data.find(p => p._id === id);
                 if (found) {
-                    handleBookClass(found);
+                    setSelectedProgram(found);
+                    setProgramBanner(found);
+                    setActiveTab('appointments'); // they choose a slot on the calendar
                 }
             }
         } catch (error) {
@@ -101,6 +116,7 @@ const Booking = () => {
         }
         setSelectedSlot(arg);
         setSelectedClass(null); // Clear selected class
+        // Keep any selected year-round program — the student is picking their date for it
         setIsModalOpen(true);
     };
 
@@ -153,6 +169,25 @@ const Booking = () => {
                 {/* Appointments Tab */}
                 {activeTab === 'appointments' && (
                     <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                        {/* Year-round program banner */}
+                        {selectedProgram && (
+                            <div className="mb-6 glass-card border-none bg-emerald-50/70 border-emerald-100 p-5 flex items-center gap-4">
+                                <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <Repeat size={22} />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="font-bold text-gray-900">{selectedProgram.title} — choose your own date below.</p>
+                                    <p className="text-xs text-emerald-700 font-medium">Year-round program · ${selectedProgram.price} · we'll confirm your slot after a quick review.</p>
+                                </div>
+                                <button
+                                    onClick={() => { setSelectedProgram(null); setProgramBanner(null); }}
+                                    className="text-gray-400 hover:text-gray-600 p-2"
+                                    title="Clear program"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
+                        )}
                         <div className="glass-card overflow-hidden">
                             <div className="p-6 md:p-10">
                                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
@@ -280,8 +315,10 @@ const Booking = () => {
                 onClose={() => setIsModalOpen(false)}
                 selectedDate={selectedSlot}
                 refetchEvents={fetchAvailability}
-                prefilledService={selectedClass ? selectedClass.title : prefilledServiceName}
-                lockService={!!selectedClass}
+                prefilledService={selectedClass ? selectedClass.title : selectedProgram ? selectedProgram.title : prefilledServiceName}
+                lockService={!!selectedClass || !!selectedProgram}
+                selectedClass={selectedClass}
+                selectedProgram={selectedProgram}
             />
         </div>
     );
