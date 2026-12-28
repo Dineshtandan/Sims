@@ -195,7 +195,7 @@ const Home = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                         {[
-                            { name: "Emily R.", text: "Sarah made me feel absolutely beautiful on my wedding day. The makeup lasted all night through tears and dancing!" },
+                            { name: "Emily R.", text: "Sima made me feel absolutely beautiful on my wedding day. The makeup lasted all night through tears and dancing!" },
                             { name: "Jessica M.", text: "The 1-on-1 lesson was a game changer. I finally know how to do a winged liner properly!" },
                             { name: "Amanda K.", text: "Highly professional and so talented. I wouldn't trust anyone else with my face for special events." }
                         ].map((t, idx) => (
