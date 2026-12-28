@@ -47,7 +47,7 @@ const About = () => {
                             </h1>
                             <div className="space-y-6 text-gray-500 text-lg leading-relaxed font-light">
                                 <p>
-                                    Welcome to Sims Makeup, where artistry meets passion. I'm Sarah, the lead artist and founder. With over 7 years of experience in the beauty industry, I specialize in creating timeless, elegant looks that enhance your natural features.
+                                    Welcome to Sims Makeup, where artistry meets passion. I'm Sima, the lead artist and founder. With over X+ years of experience in the beauty industry, I specialize in creating timeless, elegant looks that enhance your natural features.
                                 </p>
                                 <p>
                                     My journey began in theatrical makeup, where I learned the power of transformation. However, I soon fell in love with the deeply personal connection of bridal and event styling. I believe that makeup isn't about masking who you are, but celebrating it.
