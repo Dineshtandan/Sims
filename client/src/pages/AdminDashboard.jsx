@@ -282,7 +282,7 @@ const AdminDashboard = () => {
             <aside className="w-full lg:w-80 bg-white border-r border-gray-100 p-8 flex flex-col relative z-20">
                 <div className="flex items-center gap-3 mb-16">
                     <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg">
-                        <img src="/Sima.jpg" alt="Sima Saru Magar" className="w-full h-full object-cover" />
+                        <img src="/image.png" alt="Sima Saru Magar" className="w-full h-full object-cover" />
                     </div>
                     <div>
                         <h1 className="text-xl font-serif font-bold text-gray-900">Sims <span className="text-rose-600 italic">Makeup</span></h1>
