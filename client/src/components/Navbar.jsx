@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Instagram, Menu, X, Sparkles } from 'lucide-react';
+import { Instagram, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const Navbar = () => {
@@ -34,8 +34,8 @@ const Navbar = () => {
                 <div className="flex justify-between items-center h-16">
                     <div className="flex items-center">
                         <Link to="/" className="group flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-xl premium-gradient flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition-transform duration-300">
-                                <Sparkles size={20} />
+                            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg">
+                                <img src="/image.png" alt="Sims Makeup" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                             </div>
                             <span className={`text-2xl font-serif font-bold tracking-tight transition-colors duration-300 ${scrolled || location.pathname !== '/' ? 'text-gray-900' : 'text-white'
                                 }`}>
