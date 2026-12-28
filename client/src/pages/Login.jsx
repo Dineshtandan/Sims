@@ -21,7 +21,7 @@ const Login = () => {
             });
 
             localStorage.setItem('token', res.data.token);
-            toast.success('Access Granted, Sarah');
+            toast.success('Access Granted, Sima');
             navigate('/admin');
         } catch (err) {
             toast.error(err.response?.data?.message || 'Authentication failed');

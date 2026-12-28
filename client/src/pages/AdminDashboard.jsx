@@ -285,7 +285,7 @@ const AdminDashboard = () => {
                         <LayoutDashboard size={20} />
                     </div>
                     <div>
-                        <h1 className="text-xl font-serif font-bold text-gray-900">Sarah <span className="text-rose-600 italic">Sims</span></h1>
+                        <h1 className="text-xl font-serif font-bold text-gray-900">Sima <span className="text-rose-600 italic">Sims</span></h1>
                         <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Admin Control</p>
                     </div>
                 </div>
@@ -330,7 +330,7 @@ const AdminDashboard = () => {
                 <header className="mb-12">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <span className="text-xs font-bold text-rose-600 uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-100">Sarah's Workspace</span>
+                            <span className="text-xs font-bold text-rose-600 uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-100">Sima's Workspace</span>
                             <h2 className="text-4xl font-serif font-bold text-gray-900 mt-4 capitalize">
                                 {tabs.find(t => t.id === activeTab)?.label} <span className="text-rose-600 italic">Management</span>
                             </h2>
