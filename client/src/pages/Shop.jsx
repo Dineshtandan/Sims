@@ -51,10 +51,6 @@ const Shop = () => {
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative animate-fade-in">
                 {/* Header */}
                 <div className="text-center mb-16">
-                    <div className="mb-4 inline-flex items-center px-4 py-1 rounded-full bg-rose-50 border border-rose-100 text-rose-600 text-xs font-bold tracking-widest uppercase">
-                        <ShoppingBag size={14} className="mr-2" />
-                        The Boutique
-                    </div>
                     <h1 className="text-5xl md:text-6xl font-serif font-bold text-gray-900 mb-6">Products & <span className="text-rose-600 italic">Favorites</span></h1>
                     <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
                         Shop the tools and palettes I use with my clients. No online checkout — just tap <em>Order via WhatsApp</em> on any product and we'll arrange delivery or pickup together.

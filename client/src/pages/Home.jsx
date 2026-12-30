@@ -28,7 +28,7 @@ const Home = () => {
                 <div
                     className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105"
                     style={{
-                        backgroundImage: 'url("https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                        backgroundImage: 'url("/Main.jpg")',
                         filter: 'brightness(0.4) contrast(1.1)'
                     }}
                 />
@@ -37,12 +37,6 @@ const Home = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 z-0"></div>
 
                 <div className="relative z-10 text-center text-white px-6 max-w-5xl animate-fade-in">
-                    <div className="mb-6 flex justify-center">
-                        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold tracking-[0.2em] uppercase">
-                            <Sparkles size={14} className="mr-2 text-rose-400" />
-                            Artistry in every touch
-                        </span>
-                    </div>
                     <h1 className="text-6xl md:text-8xl font-serif font-bold mb-8 leading-tight tracking-tight">
                         Sims <span className="text-rose-400 italic">Makeup</span>
                     </h1>

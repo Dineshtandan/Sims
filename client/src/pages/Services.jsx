@@ -35,10 +35,6 @@ const Services = () => {
 
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative animate-fade-in">
                 <div className="text-center mb-20">
-                    <div className="mb-4 inline-flex items-center px-4 py-1 rounded-full bg-rose-50 border border-rose-100 text-rose-600 text-xs font-bold tracking-widest uppercase">
-                        <Sparkles size={14} className="mr-2" />
-                        Signature Collections
-                    </div>
                     <h1 className="text-5xl md:text-6xl font-serif font-bold text-gray-900 mb-6">Our Services</h1>
                     <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
                         Meticulously curated beauty experiences using the world's finest products and most advanced techniques.

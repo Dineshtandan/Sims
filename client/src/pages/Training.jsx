@@ -127,9 +127,6 @@ const Training = () => {
                 <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                     <div className="flex flex-col lg:flex-row items-center gap-16">
                         <div className="lg:w-1/2 animate-fade-in">
-                            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-rose-600 uppercase bg-rose-100/50 rounded-full border border-rose-200">
-                                Education & Artistry
-                            </span>
                             <h1 className="text-5xl md:text-7xl font-serif font-bold text-gray-900 mb-8 leading-tight">
                                 Sims Makeup <span className="text-rose-600 italic">Academy</span>
                             </h1>
