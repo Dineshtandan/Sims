@@ -1,71 +1,113 @@
-import { Sparkles, Heart, Award, Users } from 'lucide-react';
+import { Sparkles, Heart, Award, Users, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const About = () => {
-    return (
-        <div className="bg-slate-50 min-h-screen">
-            {/* Hero Section */}
-            <section className="relative py-32 overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-full bg-rose-50/50 -z-10"></div>
-                <div className="absolute top-20 right-[-10%] w-96 h-96 bg-rose-200/20 rounded-full blur-[100px] -z-10"></div>
+    const pillars = [
+        {
+            icon: Sparkles,
+            title: "Artistic Precision",
+            desc: "Every look is a masterpiece, crafted with meticulous attention to detail and luxury, skin-friendly products."
+        },
+        {
+            icon: Users,
+            title: "Empowerment",
+            desc: "Through our Academy, we nurture the next generation of artists, giving them the tools and confidence to master their craft."
+        },
+        {
+            icon: Award,
+            title: "Timeless Quality",
+            desc: "We focus on looks that transcend trends, ensuring you feel sophisticated, radiant, and truly yourself in every photograph."
+        }
+    ];
 
-                <div className="max-w-7xl mx-auto px-6 lg:px-12 relative animate-fade-in">
-                    <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-                        <div className="lg:w-1/2 relative">
-                            <div className="absolute -inset-4 premium-gradient rounded-[2.5rem] opacity-20 blur-2xl"></div>
-                            <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl">
+    return (
+        <div className="bg-slate-50 min-h-screen overflow-x-clip">
+            {/* Hero Section */}
+            <section className="relative py-20 lg:py-28 bg-gradient-to-b from-amber-50/70 via-slate-50 to-slate-50 overflow-hidden">
+                <div className="absolute top-12 right-[-6rem] w-96 h-96 bg-amber-200/30 rounded-full blur-[110px] pointer-events-none" />
+                <div className="absolute bottom-0 left-[-6rem] w-80 h-80 bg-amber-100/40 rounded-full blur-[100px] pointer-events-none" />
+
+                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 animate-fade-in">
+                    <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
+                        {/* Portrait */}
+                        <div className="w-full max-w-md lg:max-w-none lg:w-[46%] relative">
+                            <div className="absolute -inset-4 premium-gradient rounded-[2.5rem] opacity-20 blur-2xl pointer-events-none" />
+                            <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl border-4 border-white bg-amber-50">
                                 <img
-                                    src="./public/Sima.jpg"
-                                    alt="Sima - Lead Artist"
-                                    className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
+                                    src="/Sima.jpg"
+                                    alt="Sima Saru Magar - Lead Makeup Artist"
+                                    className="w-full aspect-[4/5] object-cover object-top transition-transform duration-700 group-hover:scale-105"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-10">
-                                    <p className="text-white text-lg font-serif italic">"Artistry is the celebration of individual essence."</p>
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                    <p className="text-white text-lg font-serif italic">
+                                        &ldquo;Artistry is the celebration of individual essence.&rdquo;
+                                    </p>
                                 </div>
                             </div>
 
-                            {/* Floating Stats */}
-                            <div className="absolute -bottom-10 -right-10 glass-card p-6 shadow-2xl hidden md:block border-none">
+                            {/* Floating Stats Badge */}
+                            <div className="absolute -bottom-5 right-4 sm:-bottom-6 sm:-right-6 bg-white rounded-2xl p-5 shadow-2xl border border-amber-100 z-20">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-2xl premium-gradient flex items-center justify-center text-white">
-                                        <Award size={24} />
+                                    <div className="w-12 h-12 rounded-xl premium-gradient flex items-center justify-center text-white shadow-md shrink-0">
+                                        <Award size={22} />
                                     </div>
                                     <div>
-                                        <div className="text-2xl font-bold text-gray-900">X+ Years</div>
-                                        <div className="text-xs font-bold uppercase tracking-widest text-gray-400">Professional Exp.</div>
+                                        <div className="text-2xl font-serif font-bold text-gray-900 leading-none">8+ Years</div>
+                                        <div className="text-[11px] font-bold uppercase tracking-widest text-amber-600 mt-1">Industry Expertise</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="lg:w-1/2">
-                            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-rose-600 uppercase bg-rose-100/50 rounded-full border border-rose-200">
+                        {/* Story */}
+                        <div className="lg:w-[54%] pt-6 lg:pt-0">
+                            <span className="inline-block px-4 py-1.5 mb-5 text-xs font-bold tracking-[0.2em] text-amber-700 uppercase bg-amber-100/70 rounded-full border border-amber-200/80">
                                 The Artist Behind the Vision
                             </span>
-                            <h1 className="text-5xl md:text-6xl font-serif font-bold text-gray-900 mb-8 leading-tight">
-                                Meet Sima Saru Magar <span className="text-rose-600 italic">(Sims)</span>
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-[1.12]">
+                                Meet Sima Saru Magar <span className="text-amber-600 italic">(Sims)</span>
                             </h1>
-                            <div className="space-y-6 text-gray-500 text-lg leading-relaxed font-light">
+                            <div className="w-20 h-1 premium-gradient rounded-full mb-8" />
+
+                            <div className="space-y-5 text-gray-600 text-base sm:text-lg leading-relaxed">
                                 <p>
-                                    Welcome to Sims Makeup, where artistry meets passion. I'm Sima, the lead artist and founder. With over X+ years of experience in the beauty industry, I specialize in creating timeless, elegant looks that enhance your natural features.
+                                    Welcome to Sims Makeup, where artistry meets passion. I&apos;m Sima, the lead artist and founder. With over 8+ years of experience in the beauty industry, I specialize in creating timeless, luminous looks that enhance your natural features.
                                 </p>
                                 <p>
-                                    My journey began in theatrical makeup, where I learned the power of transformation. However, I soon fell in love with the deeply personal connection of bridal and event styling. I believe that makeup isn't about masking who you are, but celebrating it.
+                                    My journey began in theatrical makeup, where I learned the power of transformation. I soon fell in love with the deeply personal connection of bridal and event styling. Makeup isn&apos;t about masking who you are — it&apos;s about celebrating it.
                                 </p>
                                 <p>
                                     Each brushstroke is intentional, aimed at bringing out the most radiant version of you. My philosophy is simple: bespoke beauty tailored to your unique story.
                                 </p>
                             </div>
 
-                            <div className="mt-12 flex flex-wrap gap-8">
-                                <Link to="/booking" className="premium-gradient text-white font-bold py-4 px-10 rounded-2xl shadow-xl hover:shadow-rose-100 transition-all active:scale-95">
-                                    Book a Consultation
+                            <div className="mt-10 flex flex-wrap items-center gap-4">
+                                <Link
+                                    to="/booking"
+                                    className="inline-flex items-center gap-2 premium-gradient text-white font-bold py-3.5 px-8 rounded-full shadow-lg hover:shadow-xl hover:shadow-amber-200/70 transition-all hover:-translate-y-0.5 active:scale-95"
+                                >
+                                    Book a Consultation <ArrowRight size={18} />
                                 </Link>
+                                <Link
+                                    to="/services"
+                                    className="inline-flex items-center gap-2 bg-white text-gray-900 border border-gray-200 font-bold py-3.5 px-8 rounded-full shadow-sm hover:border-amber-300 hover:text-amber-700 transition-all hover:-translate-y-0.5"
+                                >
+                                    Explore Services
+                                </Link>
+                            </div>
+
+                            <div className="mt-10 pt-8 border-t border-gray-200/80 flex flex-wrap items-center gap-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-rose-600">
-                                        <Heart size={20} />
+                                    <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0">
+                                        <Heart size={18} />
                                     </div>
-                                    <span className="font-bold text-gray-900 uppercase tracking-widest text-xs">Passion for Excellence</span>
+                                    <span className="font-bold text-gray-800 uppercase tracking-widest text-[11px]">Passion for Excellence</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0">
+                                        <Sparkles size={18} />
+                                    </div>
+                                    <span className="font-bold text-gray-800 uppercase tracking-widest text-[11px]">Bridal &amp; Editorial Specialist</span>
                                 </div>
                             </div>
                         </div>
@@ -74,32 +116,25 @@ const About = () => {
             </section>
 
             {/* Philosophy Section */}
-            <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                        {[
-                            {
-                                icon: Sparkles,
-                                title: "Artistic Precision",
-                                desc: "Every look is a masterpiece, crafted with meticulous attention to detail and professional-grade products."
-                            },
-                            {
-                                icon: Users,
-                                title: "Empowerment",
-                                desc: "Through our Academy, we nurture the next generation of artists, giving them the tools to master their craft."
-                            },
-                            {
-                                icon: Award,
-                                title: "Timeless Quality",
-                                desc: "We focus on looks that transcend trends, ensuring you feel sophisticated and beautiful for years to come."
-                            }
-                        ].map((item, idx) => (
-                            <div key={idx} className="glass-card p-10 hover:shadow-2xl transition-all duration-500 border-none group">
-                                <div className="w-16 h-16 rounded-3xl bg-rose-50 flex items-center justify-center mx-auto mb-8 group-hover:bg-rose-600 group-hover:text-white transition-all duration-500">
-                                    <item.icon size={32} className="text-rose-600 group-hover:text-white" />
+            <section className="py-24 bg-white border-y border-gray-100">
+                <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div className="text-center mb-16">
+                        <span className="text-amber-600 font-bold tracking-[0.2em] uppercase text-xs mb-3 block">What Guides Us</span>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-5">Our Philosophy</h2>
+                        <div className="w-20 h-1 premium-gradient mx-auto rounded-full" />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {pillars.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="bg-slate-50 rounded-3xl p-9 border border-gray-100 hover:bg-white hover:border-amber-200/70 hover:shadow-xl transition-all duration-500 text-center group"
+                            >
+                                <div className="w-16 h-16 rounded-2xl bg-amber-100/70 flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-600 transition-all duration-300 shadow-sm">
+                                    <item.icon size={28} className="text-amber-600 group-hover:text-white transition-colors" />
                                 </div>
-                                <h3 className="text-2xl font-serif font-bold text-gray-900 mb-4">{item.title}</h3>
-                                <p className="text-gray-500 font-light leading-relaxed">{item.desc}</p>
+                                <h3 className="text-2xl font-serif font-bold text-gray-900 mb-3">{item.title}</h3>
+                                <p className="text-gray-600 leading-relaxed text-[15px]">{item.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -107,20 +142,25 @@ const About = () => {
             </section>
 
             {/* Academy CTA */}
-            <section className="py-32 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gray-900 -z-10"></div>
-                <div className="absolute top-0 right-0 w-1/2 h-full premium-gradient opacity-10 -skew-x-12"></div>
+            <section className="py-24 lg:py-28 bg-gray-900 relative overflow-hidden">
+                <div className="absolute top-[-20%] right-[-10%] w-96 h-96 bg-amber-600/20 rounded-full blur-[120px] pointer-events-none" />
+                <div className="absolute bottom-[-20%] left-[-10%] w-80 h-80 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-                <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10">
-                    <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-8">Ready to Master the Craft?</h2>
-                    <p className="text-xl text-gray-400 mb-12 font-light leading-relaxed">
-                        Join our prestigious academy and start your journey toward becoming a professional makeup artist today.
+                <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center relative z-10">
+                    <span className="text-amber-400 font-bold tracking-[0.2em] uppercase text-xs mb-4 block">
+                        Sims Makeup Academy
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">
+                        Ready to Master the <span className="text-amber-400 italic">Craft</span>?
+                    </h2>
+                    <p className="text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+                        Join our academy and begin your journey toward becoming a confident, certified makeup artist.
                     </p>
                     <Link
                         to="/training"
-                        className="inline-block premium-gradient text-white font-bold py-5 px-12 rounded-2xl shadow-2xl hover:shadow-rose-500/20 transition-all hover:scale-105 active:scale-95 text-xl"
+                        className="inline-flex items-center gap-2.5 premium-gradient text-white font-bold py-4 px-10 rounded-full shadow-2xl hover:shadow-amber-500/25 transition-all hover:-translate-y-0.5 active:scale-95 text-base sm:text-lg"
                     >
-                        Explore Training Programs
+                        Explore Training Programs <ArrowRight size={20} />
                     </Link>
                 </div>
             </section>
@@ -129,4 +169,3 @@ const About = () => {
 };
 
 export default About;
-

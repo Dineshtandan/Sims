@@ -7,8 +7,8 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: '#be185d', // rose-700
-                secondary: '#fce7f3', // rose-100
+                primary: '#d97706', // amber-600 (gold)
+                secondary: '#fef3c7', // amber-100
                 accent: '#fbbf24', // amber-400
             },
             fontFamily: {

@@ -56,7 +56,7 @@ function Layout({ children }) {
   const isAdmin = pathname.startsWith('/admin');
 
   return (
-    <div className="flex flex-col min-h-screen bg-rose-50/30">
+    <div className="flex flex-col min-h-screen bg-amber-50/30">
       {!isAdmin && <Navbar />}
       <main className="flex-grow">
         {children}

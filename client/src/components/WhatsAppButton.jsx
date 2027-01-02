@@ -10,10 +10,13 @@ const WhatsAppButton = () => {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="fixed bottom-6 right-6 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition-colors z-50 flex items-center justify-center"
+            className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl shadow-emerald-900/20 hover:shadow-2xl hover:shadow-emerald-500/30 ring-4 ring-white/80 transition-all duration-300 hover:-translate-y-1 active:scale-95"
             aria-label="Chat on WhatsApp"
         >
-            <MessageCircle size={28} />
+            <MessageCircle size={24} className="shrink-0" />
+            <span className="hidden sm:inline text-sm font-semibold tracking-wide pr-0.5">
+                WhatsApp
+            </span>
         </a>
     );
 };

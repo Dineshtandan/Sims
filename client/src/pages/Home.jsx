@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/api';
-import { Star, ArrowRight, Check, Instagram, Sparkles } from 'lucide-react';
+import { Star, ArrowRight, Check, Sparkles } from 'lucide-react';
 
 const Home = () => {
     const [services, setServices] = useState([]);
@@ -36,13 +36,12 @@ const Home = () => {
                 {/* Decorative Overlays */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 z-0"></div>
 
-                <div className="relative z-10 text-center text-white px-6 max-w-5xl animate-fade-in">
-                    <h1 className="text-6xl md:text-8xl font-serif font-bold mb-8 leading-tight tracking-tight">
-                        Sims <span className="text-rose-400 italic">Makeup</span>
+                <div className="relative z-10 text-center text-white px-4 max-w-5xl animate-fade-in">
+                    <h1 className="text-6xl md:text-8xl font-serif font-bold mb-4 leading-tight tracking-tight">
+                        SIMS <span className="text-amber-400 italic">Beauty & Beyond</span>
                     </h1>
-                    <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto font-light leading-relaxed text-gray-200">
-                        Professional Makeup Artistry & Training Services.
-                        Enhancing your natural radiance for life's most precious moments.
+                    <p className="text-l md:text-2xl mb-12 max-w-2xl mx-auto font-light leading-relaxed text-gray-200">
+                        Sills • Inspiration • Makeup • Styling 
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center">
                         <Link
@@ -98,7 +97,7 @@ const Home = () => {
                                             <p className="text-gray-300 mb-6 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">{service.description}</p>
                                             <Link
                                                 to="/services"
-                                                className="inline-flex items-center text-rose-400 font-bold hover:text-rose-300 transition-colors"
+                                                className="inline-flex items-center text-amber-400 font-bold hover:text-amber-300 transition-colors"
                                             >
                                                 Explore Detail <ArrowRight size={18} className="ml-2" />
                                             </Link>
@@ -114,7 +113,7 @@ const Home = () => {
                     </div>
 
                     <div className="mt-16 text-center">
-                        <Link to="/services" className="text-rose-600 font-bold hover:underline underline-offset-8 transition-all">
+                        <Link to="/services" className="text-amber-600 font-bold hover:underline underline-offset-8 transition-all">
                             View All Services
                         </Link>
                     </div>
@@ -123,7 +122,7 @@ const Home = () => {
 
             {/* Sims Makeup Academy Section */}
             <section className="py-32 bg-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-rose-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-amber-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="flex flex-col lg:flex-row items-center gap-20">
                         <div className="lg:w-1/2">
@@ -135,15 +134,15 @@ const Home = () => {
                                     className="relative rounded-[2rem] shadow-2xl z-10 aspect-square object-cover"
                                 />
                                 <div className="absolute -bottom-6 -right-6 glass-card p-6 shadow-2xl z-20 max-w-[200px]">
-                                    <div className="text-4xl font-bold text-rose-600 mb-1">8yr+</div>
+                                    <div className="text-4xl font-bold text-amber-600 mb-1">8yr+</div>
                                     <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Industry Expertise</div>
                                 </div>
                             </div>
                         </div>
                         <div className="lg:w-1/2">
-                            <span className="text-rose-600 font-bold track-widest uppercase text-sm mb-4 block">Education & Mentorship</span>
+                            <span className="text-amber-600 font-bold track-widest uppercase text-sm mb-4 block">Education & Mentorship</span>
                             <h2 className="text-4xl md:text-6xl font-serif font-bold text-gray-900 mb-8 leading-tight">
-                                Sims Makeup <span className="text-rose-600 italic">Academy</span>
+                                Sims Makeup <span className="text-amber-600 italic">Academy</span>
                             </h2>
                             <p className="text-xl text-gray-600 mb-8 leading-relaxed font-light">
                                 Elevate your skills with our professional training programs. Whether you're a beginner or an aspiring professional, we pave your path to excellence.
@@ -156,7 +155,7 @@ const Home = () => {
                                     "Business Mentorship"
                                 ].map((item, idx) => (
                                     <div key={idx} className="flex items-center gap-4 group">
-                                        <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
+                                        <div className="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
                                             <Check size={20} />
                                         </div>
                                         <span className="font-semibold text-gray-700">{item}</span>
@@ -177,14 +176,14 @@ const Home = () => {
             {/* Testimonials Section */}
             <section className="py-32 bg-gray-900 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20">
-                    <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-rose-600 rounded-full blur-[120px]"></div>
+                    <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-amber-600 rounded-full blur-[120px]"></div>
                     <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-600 rounded-full blur-[120px]"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="text-center mb-24">
                         <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Client Stories</h2>
-                        <div className="w-24 h-1.5 bg-rose-500 mx-auto rounded-full"></div>
+                        <div className="w-24 h-1.5 bg-amber-500 mx-auto rounded-full"></div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -194,12 +193,12 @@ const Home = () => {
                             { name: "Amanda K.", text: "Highly professional and so talented. I wouldn't trust anyone else with my face for special events." }
                         ].map((t, idx) => (
                             <div key={idx} className="bg-white/5 backdrop-blur-xl p-10 rounded-[2rem] border border-white/10 relative shadow-2xl transition-all duration-500 hover:bg-white/10 hover:-translate-y-2">
-                                <div className="text-6xl text-rose-500/30 font-serif absolute top-4 left-6">"</div>
+                                <div className="text-6xl text-amber-500/30 font-serif absolute top-4 left-6">"</div>
                                 <div className="flex text-amber-400 mb-8 relative z-10">
                                     {[...Array(5)].map((_, i) => <Star key={i} size={18} fill="currentColor" />)}
                                 </div>
                                 <p className="mb-8 text-gray-300 leading-relaxed italic text-lg relative z-10">"{t.text}"</p>
-                                <h4 className="font-bold font-serif text-white tracking-wider flex items-center before:w-8 before:h-px before:bg-rose-500 before:mr-4 uppercase text-sm">— {t.name}</h4>
+                                <h4 className="font-bold font-serif text-white tracking-wider flex items-center before:w-8 before:h-px before:bg-amber-500 before:mr-4 uppercase text-sm">— {t.name}</h4>
                             </div>
                         ))}
                     </div>
@@ -210,14 +209,14 @@ const Home = () => {
             <section className="py-40 bg-slate-50 relative overflow-hidden">
                 <div className="max-w-4xl mx-auto px-6 text-center relative z-10 animate-fade-in">
                     <h2 className="text-5xl md:text-7xl font-serif font-bold text-gray-900 mb-8 tracking-tight">
-                        Your Journey to <span className="text-rose-600">Radiance</span> Starts Here.
+                        Your Journey to <span className="text-amber-600">Radiance</span> Starts Here.
                     </h2>
                     <p className="text-2xl text-gray-500 mb-12 font-light max-w-2xl mx-auto">
                         Limited availability for peak seasons. Book your consultation today.
                     </p>
                     <Link
                         to="/booking"
-                        className="inline-flex items-center bg-rose-600 hover:bg-rose-700 text-white text-xl font-bold py-5 px-14 rounded-full transition-all shadow-2xl hover:shadow-rose-300 transform hover:-translate-y-1 active:scale-95"
+                        className="inline-flex items-center premium-gradient text-white text-xl font-bold py-5 px-14 rounded-full transition-all shadow-2xl hover:shadow-amber-300 transform hover:-translate-y-1 active:scale-95"
                     >
                         Secure Your Date <Sparkles size={24} className="ml-4" />
                     </Link>
