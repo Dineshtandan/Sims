@@ -23,12 +23,12 @@ const About = () => {
     return (
         <div className="bg-slate-50 min-h-screen overflow-x-clip">
             {/* Hero Section */}
-            <section className="relative py-20 lg:py-28 bg-gradient-to-b from-amber-50/70 via-slate-50 to-slate-50 overflow-hidden">
+            <section className="relative py-10 lg:py-16 bg-gradient-to-b from-amber-50/70 via-slate-50 to-slate-50 overflow-hidden">
                 <div className="absolute top-12 right-[-6rem] w-96 h-96 bg-amber-200/30 rounded-full blur-[110px] pointer-events-none" />
                 <div className="absolute bottom-0 left-[-6rem] w-80 h-80 bg-amber-100/40 rounded-full blur-[100px] pointer-events-none" />
 
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 animate-fade-in">
-                    <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
+                    <div className="flex flex-col lg:flex-row items-start gap-14 lg:gap-20">
                         {/* Portrait */}
                         <div className="w-full max-w-md lg:max-w-none lg:w-[46%] relative">
                             <div className="absolute -inset-4 premium-gradient rounded-[2.5rem] opacity-20 blur-2xl pointer-events-none" />
@@ -62,22 +62,37 @@ const About = () => {
                         {/* Story */}
                         <div className="lg:w-[54%] pt-6 lg:pt-0">
                             <span className="inline-block px-4 py-1.5 mb-5 text-xs font-bold tracking-[0.2em] text-amber-700 uppercase bg-amber-100/70 rounded-full border border-amber-200/80">
-                                The Artist Behind the Vision
+                                Empowering Women Through Beauty, Skills & Independence
                             </span>
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-[1.12]">
-                                Meet Sima Saru Magar <span className="text-amber-600 italic">(Sims)</span>
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-1 leading-[1.12]">
+                                Meet Sima Saru Magar
                             </h1>
-                            <div className="w-20 h-1 premium-gradient rounded-full mb-8" />
+                            <p className="text-base sm:text-lg font-medium text-amber-700 mb-2">
+                                Founder &amp; CEO, SIMS Makeup Studio &amp; Beauty Training Center
+                            </p>
+                            <div className="w-20 h-1 premium-gradient rounded-full mb-4" />
 
-                            <div className="space-y-5 text-gray-600 text-base sm:text-lg leading-relaxed">
-                                <p>
-                                    Welcome to Sims Makeup, where artistry meets passion. I&apos;m Sima, the lead artist and founder. With over 8+ years of experience in the beauty industry, I specialize in creating timeless, luminous looks that enhance your natural features.
+                            <div className="space-y-2 text-gray-600 text-xs sm:text-sm leading-relaxed max-w-3xl">
+                                <p className="leading-7">
+                                    Every successful journey begins with a dream, passion, and the courage to overcome challenges. My journey as a woman entrepreneur is driven by dedication, hard work, creativity, and a deep passion for the beauty industry.
                                 </p>
-                                <p>
-                                    My journey began in theatrical makeup, where I learned the power of transformation. I soon fell in love with the deeply personal connection of bridal and event styling. Makeup isn&apos;t about masking who you are — it&apos;s about celebrating it.
+                                <p className="leading-7">
+                                    I strongly believe that beauty is not just about appearance; it is about confidence, self-expression, independence, and personal growth.
                                 </p>
-                                <p>
-                                    Each brushstroke is intentional, aimed at bringing out the most radiant version of you. My philosophy is simple: bespoke beauty tailored to your unique story.
+                                <p className="leading-7">
+                                    At SIMS Makeup Studio &amp; Beauty Training Center, we are committed to providing a complete beauty experience through professional makeup services, bridal and party makeup, hair styling, nail art, beauty treatments, and a carefully selected range of cosmetic and beauty products.
+                                </p>
+                                <p className="leading-7">
+                                    Alongside our beauty services, we offer professional beauty training and practical courses designed to transform beginners into skilled professionals.
+                                </p>
+                                <p className="leading-7">
+                                    My vision is to empower women with the knowledge, confidence, and professional skills needed to build their own careers, become financially independent, start their own businesses, and explore employment opportunities both in Nepal and abroad.
+                                </p>
+                                <p className="leading-7">
+                                    The beauty industry offers growing opportunities worldwide, and I want every woman to recognise the potential within herself.
+                                </p>
+                                <p className="leading-7">
+                                    At SIMS, we don't just provide beauty services or teach professional skills; we create opportunities, encourage entrepreneurship, and inspire women to turn their passion into a successful profession.
                                 </p>
                             </div>
 
